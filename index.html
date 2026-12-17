@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selah — Daily Bible Verse Widget &amp; Quiet Prayer for iPhone</title>
+<meta name="description" content="100% authentic offline Bible Scripture on your Lock Screen and Home Screen, paired with a calm 3-second prayer pause. Zero ads, zero tracking.">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<meta property="og:title" content="Selah — Daily Bible Verse Widget &amp; Quiet Prayer">
+<meta property="og:description" content="Start your morning in peace, not panic. Authentic public-domain Scripture on your iPhone Lock Screen, a 3-second breathing ritual, and a strictly private 1-line journal.">
+<meta property="og:image" content="./icon.png">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #F6F0E4;
+    --ink: #1C1510;
+    --muted: #6E5C49;
+    --accent: #C58D3B;
+    --accent-dark: #8F5E1E;
+    --dark: #140F0B;
+    --card: #FBF7EE;
+    --border: rgba(28, 21, 16, 0.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .serif { font-family: "New York", Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
+  nav { display: flex; gap: 18px; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    padding: 56px 0 48px;
+  }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 36px 0; } }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 12px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 0 0 16px; font-weight: 600; }
+  .lead { font-size: 17px; color: var(--muted); margin: 0 0 26px; max-width: 500px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-appstore {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--dark); color: #FAF3E6; text-decoration: none;
+    padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    box-shadow: 0 10px 24px rgba(20,15,11,0.22);
+  }
+  .btn-sub { font-size: 13px; color: var(--muted); }
+  .trust-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pill {
+    font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border); color: var(--ink);
+  }
+  /* Phone preview */
+  .phone-wrap { display: flex; justify-content: center; }
+  .phone {
+    width: 280px; height: 572px; border-radius: 42px; border: 7px solid #18130F;
+    background: var(--bg); overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+    box-shadow: 0 26px 60px rgba(28,21,16,0.22);
+  }
+  .notch {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    width: 82px; height: 22px; background: #18130F;
+    border-radius: 999px; z-index: 4;
+  }
+  .p-head { display: flex; justify-content: space-between; padding: 38px 18px 8px; font-size: 12px; color: var(--muted); }
+  .p-verse { padding: 14px 20px 6px; text-align: center; }
+  .p-ref { font-size: 10px; letter-spacing: 0.14em; font-weight: 700; color: var(--accent-dark); margin-bottom: 10px; }
+  .p-txt { font-size: 21px; line-height: 1.32; color: var(--ink); }
+  .p-art { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+  .p-cta {
+    position: relative; z-index: 2; margin: 0 18px 22px;
+    background: #E6B458; color: #18120D; border-radius: 999px;
+    padding: 13px; text-align: center; font-weight: 800; font-size: 13.5px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+  }
+  /* Features */
+  .section { padding: 48px 0; border-top: 1px solid var(--border); }
+  .section h2 { font-size: 28px; margin: 0 0 10px; font-weight: 600; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .lang-chip { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; }
+  footer {
+    padding: 30px 0 46px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  footer a { color: var(--ink); text-decoration: none; margin-left: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand serif" href="./index.html">
+      <img src="./icon.png" alt="Selah App Icon" onerror="this.style.display='none'">
+      <span>Selah</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="./support.html">Support &amp; FAQ</a>
+      <a href="./privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">iOS 18+ · 100% Offline · Zero Ads</div>
+      <h1 class="serif">Start your morning in peace, not panic.</h1>
+      <p class="lead">Selah places 100% authentic Bible Scripture on your Lock Screen and Home Screen — paired with a quiet 3-second breathing ritual, a grounded 20-second prayer, and one private line kept strictly on your iPhone.</p>
+      <div class="cta-row">
+        <!-- Update href to your live App Store URL after release -->
+        <a class="btn-appstore" href="#features">Built for iPhone · iOS 18+</a>
+        <span class="btn-sub">Free daily verse · Optional 7-day Pro trial</span>
+      </div>
+      <div class="trust-pills">
+        <span class="pill">✦ 100% Real Scripture (Public Domain)</span>
+        <span class="pill">🔒 Private · No Account</span>
+        <span class="pill">📖 1-Tap Context Reader</span>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="p-head"><strong class="serif" style="color:var(--ink);font-size:15px">Selah</strong><span>Thu, Dec 17</span></div>
+        <div class="p-verse">
+          <div class="p-ref">PSALM 56:3 · WEB</div>
+          <div class="p-txt serif">“When I am afraid, I will put my trust in you.”</div>
+        </div>
+        <div class="p-art">
+          <svg viewBox="0 0 375 340" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+            <defs>
+              <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6F0E4" stop-opacity="0"/><stop offset="50%" stop-color="#EEDCB8"/><stop offset="100%" stop-color="#E6A548" stop-opacity="0.45"/></linearGradient>
+              <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#241B14"/><stop offset="100%" stop-color="#140F0B"/></linearGradient>
+            </defs>
+            <rect width="375" height="200" fill="url(#sk)"/>
+            <circle cx="187" cy="112" r="34" fill="#FFF4CE"/>
+            <path d="M0 138 L62 104 L124 134 L182 110 L246 138 L314 102 L375 128 V182 H0 Z" fill="#8B7154" opacity="0.72"/>
+            <path d="M0 156 L78 122 L152 156 L228 128 L302 152 L375 130 V188 H0 Z" fill="#54402E"/>
+            <rect y="170" width="375" height="170" fill="url(#wt)"/>
+            <g fill="#FFF4CE" opacity="0.58"><rect x="171" y="180" width="32" height="2.4" rx="1"/><rect x="163" y="189" width="48" height="2.4" rx="1"/><rect x="175" y="198" width="24" height="2" rx="1"/></g>
+            <path d="M236 176 L248 152 L252 176 Z" fill="#FAF3E4"/>
+          </svg>
+          <div class="p-cta">☀ Hold 3s · Selah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2 class="serif">Designed for quiet mornings, not endless scrolling.</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>100% Authentic Scripture</h3>
+        <p>Zero recycled self-love quotes. Every verse comes directly from trusted public-domain translations with 1-tap full chapter context and 365+ days without repeats.</p>
+      </div>
+      <div class="card">
+        <h3>The 3-Second “Selah” Ritual</h3>
+        <p>Press and hold for three gentle breaths guided by adjustable iPhone haptics and calm audio to reveal a 20-second prayer and one private line that never leaves your device.</p>
+      </div>
+      <div class="card">
+        <h3>Direct Lock &amp; Home Widgets</h3>
+        <p>Tap any widget to open that exact verse immediately — never an ad, never an onboarding loop. Handcrafted woodblock themes that look calm in light or dark.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="serif">Available in 5 trusted translations</h2>
+    <div class="langs">
+      <span class="lang-chip">🇺🇸 English — World English Bible (WEB)</span>
+      <span class="lang-chip">🇧🇷 Português — Almeida 1911</span>
+      <span class="lang-chip">🇩🇪 Deutsch — Luther 1912</span>
+      <span class="lang-chip">🇪🇸 Español — Reina-Valera 1909</span>
+      <span class="lang-chip">🇵🇱 Polski — Biblia Gdańska</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Selah. Built with care for iPhone.</span>
+    <div>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+      <a href="https://github.com/hoangqnguyen/selah-site/issues">Contact</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
