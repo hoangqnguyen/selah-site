@@ -1,73 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Support &amp; FAQ — Selah</title>
-<link rel="icon" type="image/png" href="./icon.png">
-<style>
-  body { margin: 0; background: #F6F0E4; color: #1C1510; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; line-height: 1.65; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 36px 22px 64px; }
-  h1, h2 { font-family: "New York", Georgia, serif; }
-  h1 { font-size: 32px; margin-bottom: 6px; }
-  .faq { background: #FBF7EE; border: 1px solid rgba(28,21,16,0.1); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
-  .faq h3 { margin: 0 0 6px; font-size: 16.5px; }
-  .faq p, .faq ol { margin: 0; font-size: 14.5px; color: #544537; }
-  a { color: #8F5E1E; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support and FAQ — Selah</title>
+<meta name="description" content="Help with widgets, Bible translations, reminders, private prayer and Selah Pro purchases.">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./landscape.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <p><a href="./index.html">← Back to Selah</a></p>
-  <h1>Support &amp; Help</h1>
-  <p>Need help with Selah, spotted a bug, or have a feature request? Open a support ticket anytime on <a href="https://github.com/hoangqnguyen/selah-site/issues">Selah Support on GitHub</a> — we reply within 24 hours.</p>
-
-  <div class="faq">
-    <h3>How do I add Selah to my iPhone Lock Screen?</h3>
-    <ol>
-      <li>Touch and hold your iPhone Lock Screen until <strong>Customize</strong> appears, then tap <strong>Customize → Lock Screen</strong>.</li>
-      <li>Tap the widget area directly below the clock (or the single-line date area above the clock).</li>
-      <li>Scroll to <strong>Selah</strong>, tap the verse widget to add it, and tap <strong>Done</strong>.</li>
-    </ol>
-  </div>
-
-  <div class="faq">
-    <h3>How do I add Selah to my Home Screen?</h3>
-    <ol>
-      <li>Touch and hold an empty area on your Home Screen until apps jiggle.</li>
-      <li>Tap <strong>Edit → Add Widget</strong> in the top-left corner and search for <strong>Selah</strong>.</li>
-      <li>Pick Small, Medium, or Large and tap <strong>Add Widget</strong>.</li>
-    </ol>
-  </div>
-
-  <div class="faq">
-    <h3>How do I change the Bible translation and app language?</h3>
-    <p>Open Selah → tap <strong>Library</strong> → tap the <strong>Settings</strong> gear icon → choose <strong>Translation</strong>. Switching between English (WEB), Português (Almeida 1911), Deutsch (Luther 1912), Español (Reina-Valera 1909), and Polski (Biblia Gdańska) updates both Scripture and the app interface immediately — 100% offline.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I adjust haptic vibration or ritual sound?</h3>
-    <p>Open Selah → <strong>Library → Settings → Selah</strong>. You can toggle <strong>Ritual sound</strong> on or off independently and choose your preferred <strong>Haptics</strong> level (Off, Gentle, Medium, or Strong) with instant tactile feedback. Make sure iPhone <strong>Settings → Sounds &amp; Haptics → System Haptics</strong> is enabled.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I cancel my free trial or subscription?</h3>
-    <p>Open iPhone <strong>Settings → [Your Name] → Subscriptions → Selah → Cancel Subscription</strong>. Cancel at least 24 hours before your 7-day trial ends and you will never be charged. You can continue using the Free version permanently.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I restore my Selah Pro purchase on a new iPhone?</h3>
-    <p>Open Selah → go to the <strong>Library</strong> tab → tap the <strong>Settings</strong> gear icon → tap <strong>Restore Purchases</strong> while signed in with the same Apple ID.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I turn off daily reminders completely?</h3>
-    <p>Open Selah → <strong>Library → Settings → Daily reminders</strong> and switch the master toggle off. All scheduled notifications are canceled immediately.</p>
-  </div>
-
-  <p style="margin-top:28px;font-size:13.5px;color:#6E5C49;">
-    <a href="./privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a>
-  </p>
-</div>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="42" height="42">Selah</a>
+    <a class="wide" href="./index.html#widgets">Widgets</a><a class="wide" href="./index.html#plans">Plans</a>
+    <a href="./privacy.html">Privacy</a><a aria-current="page" href="./support.html">Support</a>
+  </nav>
+</header>
+<main class="wrap document support-doc">
+<aside>
+  <h1>Selah Support</h1>
+  <p>Need help or want to report a bug?</p>
+  <a class="badge" href="https://github.com/hoangqnguyen/selah-site/issues">Open a support ticket ↗</a>
+  <small>GitHub issues are public. Keep personal information and journal entries out of your report.</small>
+  <canvas data-theme="0" class="panorama" aria-hidden="true"></canvas>
+</aside>
+<article>
+  <section id="setup">
+    <h2>Widgets</h2>
+    <details open>
+      <summary>How do I add Selah to my Lock Screen?</summary>
+      <ol>
+        <li>Touch and hold your Lock Screen. Tap <strong>Customize</strong> and select the Lock Screen.</li>
+        <li>Tap the date above the clock for an inline reference, or the widget area below it for a rectangular verse.</li>
+        <li>Find <strong>Selah</strong>, choose a widget, close the picker and tap <strong>Done</strong>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>How do I add a Home Screen widget?</summary>
+      <p>Touch and hold an empty space on the Home Screen until the icons jiggle. Tap <strong>Edit → Add Widget</strong> and search for Selah. Choose Small, Medium or Large, then tap <strong>Add Widget → Done</strong>.</p>
+    </details>
+    <details>
+      <summary>What happens when I tap a verse?</summary>
+      <p>Selah opens the exact verse shown, even offline. Tap <strong>Read Context</strong> for nearby verses. With Pro, the Next Verse arrow on the Home Screen widget lets you change the reading without opening the app.</p>
+    </details>
+  </section>
+  <section>
+    <h2>Reading and prayer</h2>
+    <details>
+      <summary>How do I change the Bible and app language?</summary>
+      <p>In <strong>Library</strong>, tap the Settings gear, then <strong>Translation</strong>. Choose English (WEB), Português (Almeida 1911), Deutsch (Luther 1912), Español (Reina-Valera 1909) or Polski (Biblia Gdańska). Scripture and the app interface switch together, even offline.</p>
+    </details>
+    <details>
+      <summary>How do I adjust haptics or the ritual sound?</summary>
+      <p>Go to <strong>Library → Settings → Selah</strong>. Set Haptics to Off, Gentle, Medium or Strong. You can turn <strong>Ritual sound</strong> on or off separately.</p>
+    </details>
+    <details>
+      <summary>Can I turn off all reminders at once?</summary>
+      <p>Yes. Go to <strong>Library → Settings</strong> and switch off <strong>Daily reminders</strong>. That one tap cancels all scheduled reminders.</p>
+    </details>
+    <details>
+      <summary>Can I pray and journal offline?</summary>
+      <p>Yes. Hold the Selah button for three seconds, read the prayer and write one line. Tap <strong>Amen · Keep it</strong> to save it in Library → Journal. No internet connection or account is needed.</p>
+    </details>
+    <details>
+      <summary>Can I recover my journal on another phone?</summary>
+      <p>No. The journal stays on this iPhone and is excluded from cloud sync and backups. Deleting the app also deletes your entries. Restoring a purchase only restores Pro access. See our <a href="./privacy.html">privacy policy</a>.</p>
+    </details>
+  </section>
+  <section id="billing">
+    <h2>Selah Pro</h2>
+    <details>
+      <summary>How do I cancel my free trial or subscription?</summary>
+      <p>In iPhone <strong>Settings</strong>, tap your name, then <strong>Subscriptions → Selah</strong>. Tap Cancel Free Trial or Cancel Subscription and confirm. Cancel at least 24 hours before the trial or billing period ends to avoid renewal. Deleting Selah won’t cancel your subscription.</p>
+      <p><a href="https://support.apple.com/en-us/118428">Apple’s cancellation guide ↗</a></p>
+    </details>
+    <details>
+      <summary>How do I restore purchases?</summary>
+      <p>Make sure you’re online and signed in to the Apple Account you used to purchase Selah Pro. In Selah, open <strong>Library → Settings → Restore purchases</strong>. If Pro is still locked, check the subscription status in your iPhone settings.</p>
+    </details>
+  </section>
+</article>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./index.html"><img src="./icon.png" width="34" height="34" alt="">Selah</a>
+  <a href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+</footer>
 </body>
 </html>

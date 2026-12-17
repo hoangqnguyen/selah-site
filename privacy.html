@@ -1,47 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Selah</title>
-<link rel="icon" type="image/png" href="./icon.png">
-<style>
-  body { margin: 0; background: #F6F0E4; color: #1C1510; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; line-height: 1.65; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 36px 22px 64px; }
-  h1, h2 { font-family: "New York", Georgia, serif; }
-  h1 { font-size: 32px; margin-bottom: 6px; }
-  .meta { color: #6E5C49; font-size: 14px; margin-bottom: 28px; }
-  .box { background: #FBF7EE; border: 1px solid rgba(28,21,16,0.1); border-radius: 14px; padding: 18px 20px; margin: 20px 0; }
-  a { color: #8F5E1E; }
-</style>
+<meta name="description" content="How Selah keeps your journal on your iPhone, handles purchases and protects your privacy.">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./landscape.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <p><a href="./index.html">← Back to Selah</a></p>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="42" height="42">Selah</a>
+    <a class="wide" href="./index.html#widgets">Widgets</a><a class="wide" href="./index.html#plans">Plans</a>
+    <a aria-current="page" href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  </nav>
+</header>
+<main class="wrap document privacy-doc">
+<aside>
   <h1>Privacy Policy</h1>
-  <div class="meta">Effective Date: December 17, 2026 · App: Selah — Bible Verse Widget &amp; Daily Prayer (iOS)</div>
-
-  <div class="box">
-    <strong>Plain-English Summary:</strong> Selah requires no account, shows zero third-party ads, and never uploads your private prayer notes or favorites to any server. Your reflections stay strictly on your iPhone and are excluded from iCloud sync and backup.
+  <p>Effective December 17, 2026</p>
+  <canvas data-theme="0" class="panorama" aria-hidden="true"></canvas>
+</aside>
+<article>
+  <div class="summary">
+    <h2>What stays on your iPhone</h2>
+    <p>Your prayers, favorites and reading preferences stay on your device. Selah has no accounts or ads. We can’t read or recover your journal.</p>
   </div>
-
-  <h2>1. Information Stored Only on Your Device</h2>
-  <p>Your selected Bible translation, daily mood themes, favorite verses, woodblock theme choice, haptic and sound preferences, reminder schedule, and 1-line prayer journal entries are stored locally on your iPhone (and inside your private iOS App Group container solely to render your Lock Screen and Home Screen widgets). Your private journal database has CloudKit sync disabled and is explicitly excluded from iCloud and device backups. We operate no server that reads or stores your journal notes.</p>
-
-  <h2>2. Subscriptions &amp; Purchases</h2>
-  <p>Optional Selah Pro subscriptions are processed securely by Apple via StoreKit. Where subscription analytics or cross-device entitlement restoration is used (such as RevenueCat), only an anonymous purchase receipt / app-scoped entitlement token is processed to verify whether Pro features are unlocked. We never receive your name, billing address, email, or payment card details.</p>
-
-  <h2>3. Apple Search Ads Attribution</h2>
-  <p>Selah may use Apple's privacy-preserving <code>AdServices</code> framework to measure aggregated App Store search campaign installs. This attribution data is anonymous and is never linked to your personal prayers, mood choices, or reading history.</p>
-
-  <h2>4. Local Notifications</h2>
-  <p>Daily verse reminders are scheduled locally on your iPhone using Apple's on-device notification system. You can adjust reminder times or turn off all reminders in one tap inside Settings at any time.</p>
-
-  <h2>5. Data Deletion &amp; Your Rights (GDPR / CCPA / LGPD)</h2>
-  <p>Because all personal notes and preferences live solely on your device, deleting individual journal entries inside the app or uninstalling Selah permanently removes all local app data. For any privacy questions or support requests, please reach us via our <a href="./support.html">Support page</a> or open a request at <a href="https://github.com/hoangqnguyen/selah-site/issues">github.com/hoangqnguyen/selah-site/issues</a>.</p>
-
-  <h2>6. Terms of Use (Standard Apple EULA)</h2>
-  <p>Use of Selah is governed by Apple's Standard Licensed Application End User License Agreement (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">apple.com/legal/internet-services/itunes/dev/stdeula/</a>.</p>
-</div>
+  <section>
+    <h2>What Selah stores</h2>
+    <p>Selah stores your translation, moods, theme, favorites, daily reading position, haptics, sound and reminder settings locally. We don’t collect your name. If you enter an optional first name for the app to display, it stays on your iPhone.</p>
+    <p>Selah uses a private iOS App Group solely to share information with its widgets. This includes your verse preferences, favorites and Pro status so the widgets can match the app.</p>
+  </section>
+  <section>
+    <h2>Your prayer journal</h2>
+    <p>Journal entries live in a separate SwiftData store on your iPhone. The widgets cannot read it. CloudKit sync is disabled and the journal folder is excluded from device backups, including iCloud Backup. Changing phones or deleting the app can mean losing your entries.</p>
+  </section>
+  <section>
+    <h2>Purchases and subscriptions</h2>
+    <p>Apple processes payments for Selah Pro through StoreKit. Selah checks verified transactions to unlock or restore Pro. Apple handles your billing details. We don’t receive your payment card number, email or billing address.</p>
+    <p>This version uses StoreKit directly. An optional verification service such as RevenueCat, if enabled, may process an anonymous app identifier and purchase records to check subscription status. Journal entries and reading choices are never part of this check.</p>
+  </section>
+  <section>
+    <h2>App Store attribution</h2>
+    <p>Apple’s AdServices framework can help measure which App Store ads led to installs. When attribution is enabled, it uses an Apple attribution token. Selah doesn’t connect it to your prayers, favorites or moods. This version has no active attribution integration.</p>
+  </section>
+  <section>
+    <h2>Local reminders</h2>
+    <p>With your permission, your iPhone schedules notifications locally. Anyone who can see your notification previews may see a verse. Turn off <strong>Daily reminders</strong> in Selah’s settings to cancel scheduled reminders.</p>
+  </section>
+  <section>
+    <h2>Your choices and deletion rights</h2>
+    <p>Depending on where you live, laws such as the GDPR, CCPA or LGPD may give you rights to access, correct or delete personal information. Selah doesn’t sell your data or share it for targeted advertising.</p>
+    <p>You can review your notes in Library → Journal and delete individual entries there. Change preferences in Settings. To remove all local Selah data, choose <strong>Delete App</strong> on your iPhone. Offloading keeps app data. Deleting the app doesn’t cancel a subscription or erase Apple’s purchase records.</p>
+  </section>
+  <section>
+    <h2>This site and support</h2>
+    <p>This site uses no analytics scripts or tracking cookies. The demo clears your journal line when you close the prayer and never sends it anywhere. Our host, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, logs visitors’ IP addresses for security.</p>
+    <p>For privacy questions or a rights request, visit <a href="./support.html">Support</a> or <a href="https://github.com/hoangqnguyen/selah-site/issues">open an issue on GitHub</a>. Issues are public. Please leave out names, private notes, receipts and identifying details.</p>
+  </section>
+  <section>
+    <h2>Terms of use</h2>
+    <p>Use of the Selah app is governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement</a>.</p>
+  </section>
+</article>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./index.html"><img src="./icon.png" width="34" height="34" alt="">Selah</a>
+  <a href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+</footer>
 </body>
 </html>

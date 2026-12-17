@@ -1,209 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Selah — Daily Bible Verse Widget &amp; Quiet Prayer for iPhone</title>
-<meta name="description" content="100% authentic offline Bible Scripture on your Lock Screen and Home Screen, paired with a calm 3-second prayer pause. Zero ads, zero tracking.">
-<link rel="icon" type="image/png" href="./icon.png">
-<link rel="apple-touch-icon" href="./icon.png">
-<meta property="og:title" content="Selah — Daily Bible Verse Widget &amp; Quiet Prayer">
-<meta property="og:description" content="Start your morning in peace, not panic. Authentic public-domain Scripture on your iPhone Lock Screen, a 3-second breathing ritual, and a strictly private 1-line journal.">
-<meta property="og:image" content="./icon.png">
-<meta property="og:type" content="website">
-<style>
-  :root {
-    --bg: #F6F0E4;
-    --ink: #1C1510;
-    --muted: #6E5C49;
-    --accent: #C58D3B;
-    --accent-dark: #8F5E1E;
-    --dark: #140F0B;
-    --card: #FBF7EE;
-    --border: rgba(28, 21, 16, 0.10);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    line-height: 1.6;
-  }
-  .serif { font-family: "New York", Georgia, "Times New Roman", serif; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-  header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 0; border-bottom: 1px solid var(--border);
-  }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; }
-  .brand img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
-  nav { display: flex; gap: 18px; font-size: 14px; }
-  nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
-  nav a:hover { color: var(--ink); }
-  .hero {
-    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
-    padding: 56px 0 48px;
-  }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 36px 0; } }
-  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 12px; }
-  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 0 0 16px; font-weight: 600; }
-  .lead { font-size: 17px; color: var(--muted); margin: 0 0 26px; max-width: 500px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn-appstore {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--dark); color: #FAF3E6; text-decoration: none;
-    padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;
-    box-shadow: 0 10px 24px rgba(20,15,11,0.22);
-  }
-  .btn-sub { font-size: 13px; color: var(--muted); }
-  .trust-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  .pill {
-    font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
-    background: var(--card); border: 1px solid var(--border); color: var(--ink);
-  }
-  /* Phone preview */
-  .phone-wrap { display: flex; justify-content: center; }
-  .phone {
-    width: 280px; height: 572px; border-radius: 42px; border: 7px solid #18130F;
-    background: var(--bg); overflow: hidden; position: relative;
-    display: flex; flex-direction: column;
-    box-shadow: 0 26px 60px rgba(28,21,16,0.22);
-  }
-  .notch {
-    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-    width: 82px; height: 22px; background: #18130F;
-    border-radius: 999px; z-index: 4;
-  }
-  .p-head { display: flex; justify-content: space-between; padding: 38px 18px 8px; font-size: 12px; color: var(--muted); }
-  .p-verse { padding: 14px 20px 6px; text-align: center; }
-  .p-ref { font-size: 10px; letter-spacing: 0.14em; font-weight: 700; color: var(--accent-dark); margin-bottom: 10px; }
-  .p-txt { font-size: 21px; line-height: 1.32; color: var(--ink); }
-  .p-art { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
-  .p-cta {
-    position: relative; z-index: 2; margin: 0 18px 22px;
-    background: #E6B458; color: #18120D; border-radius: 999px;
-    padding: 13px; text-align: center; font-weight: 800; font-size: 13.5px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
-  }
-  /* Features */
-  .section { padding: 48px 0; border-top: 1px solid var(--border); }
-  .section h2 { font-size: 28px; margin: 0 0 10px; font-weight: 600; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
-  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 22px;
-  }
-  .card h3 { margin: 0 0 8px; font-size: 17px; }
-  .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
-  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .lang-chip { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; }
-  footer {
-    padding: 30px 0 46px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
-    font-size: 13.5px; color: var(--muted);
-  }
-  footer a { color: var(--ink); text-decoration: none; margin-left: 16px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selah — Bible Verse of the Day &amp; Prayer for iPhone</title>
+<meta name="description" content="A daily Bible verse on your Lock Screen. Pause for three seconds, pray for twenty, and keep a private journal on your iPhone. Free, offline and ad-free.">
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./landscape.js"></script>
+<script defer src="./readings.js"></script>
+<script defer src="./app.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand serif" href="./index.html">
-      <img src="./icon.png" alt="Selah App Icon" onerror="this.style.display='none'">
-      <span>Selah</span>
-    </a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="./support.html">Support &amp; FAQ</a>
-      <a href="./privacy.html">Privacy Policy</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <div>
-      <div class="eyebrow">iOS 18+ · 100% Offline · Zero Ads</div>
-      <h1 class="serif">Start your morning in peace, not panic.</h1>
-      <p class="lead">Selah places 100% authentic Bible Scripture on your Lock Screen and Home Screen — paired with a quiet 3-second breathing ritual, a grounded 20-second prayer, and one private line kept strictly on your iPhone.</p>
-      <div class="cta-row">
-        <!-- Update href to your live App Store URL after release -->
-        <a class="btn-appstore" href="#features">Built for iPhone · iOS 18+</a>
-        <span class="btn-sub">Free daily verse · Optional 7-day Pro trial</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="42" height="42">Selah</a>
+    <a class="wide" href="#widgets">Widgets</a><a class="wide" href="#plans">Plans</a>
+    <a href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <canvas class="panorama" data-theme="0" aria-hidden="true"></canvas>
+  <div class="wrap intro">
+    <div class="pitch">
+      <h1>Before you scroll,<br>breathe.</h1>
+      <p>A daily Bible verse on your Lock Screen. Hold for three seconds, pause for prayer, and write one private line on your iPhone.</p>
+      <!-- At launch, replace the availability badge with a link to Selah’s live App Store URL. -->
+      <div class="badge">
+        <svg width="25" height="29" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M17.7 0c.3 3-2.4 6.3-5.7 6.2C11.7 3 14.7.3 17.7 0M23 9.6c-4.1 2.4-4.5 8.2.5 10.6-1.2 3.3-3.5 7.4-6.2 7.4-2 0-2.7-1.2-5.1-1.2s-3.3 1.3-5 1.2C3.9 27.4.4 20.4.4 15.1.4 10.2 3.5 7 7.3 7c1.9 0 3.7 1.3 4.9 1.3S15.7 6.7 18 7c2 .1 3.8.9 5 2.6"/></svg>
+        <span>Coming to the App Store<small>iOS 18+</small></span>
       </div>
-      <div class="trust-pills">
-        <span class="pill">✦ 100% Real Scripture (Public Domain)</span>
-        <span class="pill">🔒 Private · No Account</span>
-        <span class="pill">📖 1-Tap Context Reader</span>
-      </div>
+      <a href="#preview" class="jump">Try the ritual ↓</a>
     </div>
-
-    <div class="phone-wrap">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="p-head"><strong class="serif" style="color:var(--ink);font-size:15px">Selah</strong><span>Thu, Dec 17</span></div>
-        <div class="p-verse">
-          <div class="p-ref">PSALM 56:3 · WEB</div>
-          <div class="p-txt serif">“When I am afraid, I will put my trust in you.”</div>
+    <div class="controls" id="preview">
+      <div>
+        <span id="theme-name" aria-live="polite">Vesper Woodblock</span>
+        <div class="swatches" role="group" aria-label="Preview a theme"></div>
+      </div>
+      <label>Translation
+        <span class="compact" aria-hidden="true"></span>
+        <select id="edition">
+          <option value="en">EN · WEB</option>
+          <option value="pt-BR">PT-BR · Almeida 1911</option>
+          <option value="de">DE · Luther 1912</option>
+          <option value="es">ES · Reina-Valera 1909</option>
+          <option value="pl">PL · Biblia Gdańska</option>
+        </select>
+      </label>
+    </div>
+    <div class="device">
+      <div class="screen" lang="en">
+        <div class="status" aria-hidden="true">9:41
+          <svg width="55" height="13" viewBox="0 0 60 13" fill="currentColor"><path d="M0 12V9h3v3zm5 0V7h3v5zm5 0V4h3v8zm5 0V1h3v11zm6-8q8-7 16 0l-2 2q-6-5-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/><rect x="41" y="1.5" width="17" height="10" rx="2" stroke="currentColor" fill="none"/><rect x="42.5" y="3" width="14" height="7" rx="1"/></svg>
         </div>
-        <div class="p-art">
-          <svg viewBox="0 0 375 340" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
-            <defs>
-              <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6F0E4" stop-opacity="0"/><stop offset="50%" stop-color="#EEDCB8"/><stop offset="100%" stop-color="#E6A548" stop-opacity="0.45"/></linearGradient>
-              <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#241B14"/><stop offset="100%" stop-color="#140F0B"/></linearGradient>
-            </defs>
-            <rect width="375" height="200" fill="url(#sk)"/>
-            <circle cx="187" cy="112" r="34" fill="#FFF4CE"/>
-            <path d="M0 138 L62 104 L124 134 L182 110 L246 138 L314 102 L375 128 V182 H0 Z" fill="#8B7154" opacity="0.72"/>
-            <path d="M0 156 L78 122 L152 156 L228 128 L302 152 L375 130 V188 H0 Z" fill="#54402E"/>
-            <rect y="170" width="375" height="170" fill="url(#wt)"/>
-            <g fill="#FFF4CE" opacity="0.58"><rect x="171" y="180" width="32" height="2.4" rx="1"/><rect x="163" y="189" width="48" height="2.4" rx="1"/><rect x="175" y="198" width="24" height="2" rx="1"/></g>
-            <path d="M236 176 L248 152 L252 176 Z" fill="#FAF3E4"/>
-          </svg>
-          <div class="p-cta">☀ Hold 3s · Selah</div>
+        <div class="mast"><b>Selah</b><span id="date"></span></div>
+        <div class="verse">
+          <span class="ref"></span>
+          <p></p>
         </div>
+        <canvas id="art" data-theme="0" aria-hidden="true"></canvas>
+        <button id="hold">
+          <svg class="i"><use href="#sun"/></svg><span></span>
+          <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="100"/></svg>
+        </button>
+        <div class="actions">
+          <button id="context"><svg class="i"><use href="#book"/></svg><span></span></button>
+          <button id="save" aria-pressed="false"><svg class="i"><use href="#heart"/></svg><span></span></button>
+        </div>
+        <div class="handle"></div>
+        <dialog id="sheet" aria-labelledby="sheet-title">
+          <h2 id="sheet-title"></h2>
+          <div class="scroll">
+            <div id="ritual">
+              <div class="timer" role="timer"></div>
+              <p></p>
+              <label for="note"></label>
+              <input id="note" maxlength="140" autocomplete="off" spellcheck="false">
+              <small></small>
+            </div>
+            <div id="passage"></div>
+          </div>
+          <button id="close"></button>
+        </dialog>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="features">
-    <h2 class="serif">Designed for quiet mornings, not endless scrolling.</h2>
-    <div class="grid3">
-      <div class="card">
-        <h3>100% Authentic Scripture</h3>
-        <p>Zero recycled self-love quotes. Every verse comes directly from trusted public-domain translations with 1-tap full chapter context and 365+ days without repeats.</p>
-      </div>
-      <div class="card">
-        <h3>The 3-Second “Selah” Ritual</h3>
-        <p>Press and hold for three gentle breaths guided by adjustable iPhone haptics and calm audio to reveal a 20-second prayer and one private line that never leaves your device.</p>
-      </div>
-      <div class="card">
-        <h3>Direct Lock &amp; Home Widgets</h3>
-        <p>Tap any widget to open that exact verse immediately — never an ad, never an onboarding loop. Handcrafted woodblock themes that look calm in light or dark.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="serif">Available in 5 trusted translations</h2>
-    <div class="langs">
-      <span class="lang-chip">🇺🇸 English — World English Bible (WEB)</span>
-      <span class="lang-chip">🇧🇷 Português — Almeida 1911</span>
-      <span class="lang-chip">🇩🇪 Deutsch — Luther 1912</span>
-      <span class="lang-chip">🇪🇸 Español — Reina-Valera 1909</span>
-      <span class="lang-chip">🇵🇱 Polski — Biblia Gdańska</span>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Selah. Built with care for iPhone.</span>
-    <div>
-      <a href="./support.html">Support</a>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
-      <a href="https://github.com/hoangqnguyen/selah-site/issues">Contact</a>
-    </div>
-  </footer>
-</div>
+  </div>
+</section>
+<section id="widgets" class="wrap section">
+  <div class="two">
+    <h2>The Widget Promise</h2>
+    <p>Tap the verse on your screen and Selah opens that exact verse, even offline. There’s no ad, login, or paywall along the way.</p>
+  </div>
+  <div class="widgets">
+    <figure class="lock">
+      <canvas data-theme="1" aria-hidden="true"></canvas>
+      <div>Thu 17 &nbsp; · &nbsp; Psalm 56:3</div>
+      <strong>9:41</strong>
+      <div class="rect"><b>Psalm 56:3 · WEB</b>When I am afraid, I will put my trust in you.</div>
+      <figcaption>Lock Screen · Inline &amp; Rectangular</figcaption>
+    </figure>
+    <figure class="home">
+      <div class="tile"><canvas data-theme="0" aria-hidden="true"></canvas><b>Psalm 56:3 · WEB</b>When I am afraid, I will put my trust in you.</div>
+      <div class="tile medium"><canvas data-theme="5" aria-hidden="true"></canvas><b>Psalm 56:3 · WEB</b>When I am afraid, I will put my trust in you.</div>
+      <figcaption>Home Screen · Small &amp; Medium</figcaption>
+    </figure>
+  </div>
+  <a class="text-link" href="./support.html#setup">How to add a widget <span>↗</span></a>
+</section>
+<section id="moods" class="section">
+  <div class="wrap">
+    <h2>What’s on your heart?</h2>
+    <p>Choose a verse for this moment. All 12 moods are free.</p>
+    <div id="choices" role="group" aria-label="Choose a mood"></div>
+    <blockquote aria-live="polite"><p></p><cite></cite></blockquote>
+    <details id="reader">
+      <summary>Read Context</summary>
+      <div></div>
+    </details>
+    <p class="caption">One tap opens the surrounding verses from the same chapter in the Context Reader.</p>
+  </div>
+</section>
+<section class="wrap section two translations">
+  <div><h2>Five Bibles,<br>one daily verse.</h2>
+    <p>Choose your translation and the whole app follows your language. Each public-domain edition works offline.</p>
+    <a class="text-link" href="#preview">Try a translation ↑</a>
+  </div>
+  <dl>
+    <div><dt>English</dt><dd>World English Bible · WEB</dd></div>
+    <div><dt>Português</dt><dd>Almeida Revista e Corrigida 1911 · JFA</dd></div>
+    <div><dt>Deutsch</dt><dd>Luther 1912 · LUT</dd></div>
+    <div><dt>Español</dt><dd>Reina-Valera 1909 · RV</dd></div>
+    <div><dt>Polski</dt><dd>Biblia Gdańska · BG</dd></div>
+  </dl>
+</section>
+<section class="privacy">
+  <canvas data-theme="1" class="panorama" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>A prayer you can keep private.</h2>
+    <p>Your journal stays on your iPhone. CloudKit sync is off, and journal entries are excluded from iCloud backups. No account. No ads.</p>
+    <a href="./privacy.html" class="text-link">Read the privacy policy ↗</a>
+  </div>
+</section>
+<section class="wrap section plans" id="plans">
+  <h2>Free for daily prayer.</h2>
+  <p>Both plans include the daily verse with 365+ days without repeats, all 12 moods, the Context Reader, Lock Screen and Home Screen widgets, the 3-second Selah ritual, a 20-second prayer and a private one-line journal.</p>
+  <table aria-label="Compare Free and Selah Pro">
+    <thead><tr><td></td><th scope="col">Free forever<small>$0</small></th><th scope="col">Selah Pro<small>$29.99/year with a 7-day free trial, or $4.99/month</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Themes</th><td>Vesper Woodblock &amp; Compline Dark</td><td>All 6 woodblock themes</td></tr>
+      <tr><th scope="row">Daily reminders</th><td>1</td><td>Up to 3</td></tr>
+      <tr><th scope="row">Favorites</th><td>Up to 10</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Home Screen widget</th><td>Open today’s verse</td><td>Also includes a Next Verse button</td></tr>
+      <tr><th scope="row">9:16 Share Cards</th><td>Small Selah watermark</td><td>Watermark-free</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">US prices shown. Local prices and trial eligibility appear before purchase. Subscriptions renew automatically. To avoid renewal, <a href="./support.html#billing">cancel through Apple</a> at least 24 hours before the trial or billing period ends.</p>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./index.html"><img src="./icon.png" width="34" height="34" alt="">Selah</a>
+  <a href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+</footer>
 </body>
 </html>

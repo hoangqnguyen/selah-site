@@ -1,22 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page Not Found — Selah</title>
-<link rel="icon" type="image/png" href="./icon.png">
-<style>
-  body { margin: 0; background: #F6F0E4; color: #1C1510; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; padding: 24px; text-align: center; }
-  h1 { font-family: "New York", Georgia, serif; font-size: 34px; margin: 0 0 10px; }
-  p { color: #6E5C49; margin: 0 0 22px; }
-  a { display: inline-block; background: #140F0B; color: #FAF3E6; text-decoration: none; padding: 11px 22px; border-radius: 999px; font-weight: 600; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Selah</title>
+<meta name="description" content="Return to Selah.">
+<script>
+  // GitHub Pages can serve this document at any directory depth.
+  if (location.protocol !== 'file:') {
+    const project = location.hostname.endsWith('.github.io') ? 1 : 0;
+    const depth = location.pathname.split('/').length - 2 - project;
+    const base = document.createElement('base');
+    base.href = '../'.repeat(Math.max(0, depth)) || './';
+    document.head.append(base);
+  }
+</script>
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./landscape.js"></script>
 </head>
 <body>
-  <div>
-    <h1>Be still — this page isn’t here.</h1>
-    <p>Return to Selah for daily Bible Scripture, Lock Screen widgets, and support.</p>
-    <a href="./index.html">Back to Selah</a>
-  </div>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="./index.html"><img src="./icon.png" alt="" width="42" height="42">Selah</a>
+    <a class="wide" href="./index.html#widgets">Widgets</a><a class="wide" href="./index.html#plans">Plans</a>
+    <a href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  </nav>
+</header>
+<main>
+<section class="missing">
+  <canvas class="panorama" data-theme="0" aria-hidden="true"></canvas>
+  <p>404</p>
+  <h1>This page is missing.</h1>
+  <a class="badge" href="./index.html">Return to Selah</a>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./index.html"><img src="./icon.png" width="34" height="34" alt="">Selah</a>
+  <a href="./privacy.html">Privacy</a><a href="./support.html">Support</a>
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+</footer>
 </body>
 </html>
